@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-circle-theorems",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Circle theorems practice for Thanawiya geometry, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
