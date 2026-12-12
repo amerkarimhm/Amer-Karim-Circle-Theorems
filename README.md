@@ -6,8 +6,8 @@ the test suite runs.
 
 Built by **Amer Karim**.
 
-- Live page: https://amerkarim114-hab.github.io/Amer-Karim-Circle-Theorems/
-- Source: https://github.com/amerkarim114-hab/Amer-Karim-Circle-Theorems
+- Live page: https://amerkarimhm.github.io/Amer-Karim-Circle-Theorems/
+- Source: https://github.com/amerkarimhm/Amer-Karim-Circle-Theorems
 
 ## The seven situations
 
