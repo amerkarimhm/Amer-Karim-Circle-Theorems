@@ -58,7 +58,7 @@ test("regression: an inscribed angle of 90 or more cannot double into a real cen
   for (const a of [90, 100, 120]) {
     const r = C.solveAngle("centre", a);
     assert.equal(r.ok, false, `centre angle for ${a} degrees is refused`);
-    assert.match(r.reason, /reflex|not possible|above 180/i);
+    assert.match(r.reason, /انعكاس/);
   }
   assert.equal(C.solveAngle("centre", 89).answer, 178, "just under 90 still doubles");
 });

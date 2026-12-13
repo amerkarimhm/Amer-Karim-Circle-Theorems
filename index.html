@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Circle Theorems Helper</title>
+<title>نظريات الدائرة — Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.7 "Segoe UI","Tahoma","Noto Naskh Arabic",system-ui,-apple-system,Roboto,sans-serif}
 header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
 h1{font-size:22px;margin:0 0 6px}
 header p{color:var(--dim);margin:0;font-size:14px}
@@ -17,13 +17,15 @@ main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
 .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
 label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
-input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:130px}
-input.wide{width:220px}
+input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:130px;direction:ltr;unicode-bidi:isolate;text-align:left}
+select{width:auto;max-width:340px}
 button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
 .out{margin-top:12px;font-size:15px}
 .out table{border-collapse:collapse;width:100%}
 .out td{padding:5px 8px;border-bottom:1px solid var(--line)}
 .out td:first-child{color:var(--dim);width:42%}
+.out td:last-child{direction:ltr;unicode-bidi:isolate;text-align:right}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .err{color:#ff8a8a}
 footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
 canvas{width:100%;max-width:840px;background:#0d1017;border:1px solid #2a2f3d;border-radius:10px;display:block;margin-top:12px}
@@ -31,45 +33,45 @@ canvas{width:100%;max-width:840px;background:#0d1017;border:1px solid #2a2f3d;bo
 </head>
 <body>
 <header>
-  <h1>Circle Theorems Helper</h1>
-  <p>Pick the situation in the diagram, type the angle you know, and get the angle you want with the rule written out. Plus a cyclic quadrilateral checker. Built by Amer Karim for Thanawiya geometry.</p>
+  <h1>نظريات الدائرة</h1>
+  <p>اختر الحالة في الرسم، واكتب الزاوية التي تعرفها، واحصل على الزاوية المطلوبة مع النص على النظرية. ومعها فاحص للشكل الرباعي الدائري. إعداد المهندس عامر كريم لهندسة الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. Work out an angle</h2>
-    <p class="hint">Choose the situation, then type the angle you already know. Some situations need no number at all.</p>
+    <h2>١. احسب زاوية</h2>
+    <p class="hint">اختر الحالة، ثم اكتب الزاوية التي تعرفها. بعض الحالات لا تحتاج رقمًا.</p>
     <div class="row">
-      <label>Situation<select id="thm"><option value="centre">x</option></select></label>
-      <label>Angle you know (degrees)<input id="known" type="number" value="35" step="any"></label>
-      <button id="btnAngle">Work it out</button>
+      <label>الحالة<select id="thm"><option value="centre">x</option></select></label>
+      <label>الزاوية المعلومة (بالدرجات)<input id="known" type="number" value="35" step="any"></label>
+      <button id="btnAngle">احسب</button>
     </div>
     <div class="out" id="outAngle"></div>
     <canvas id="plot" width="840" height="380"></canvas>
   </section>
   <section class="card">
-    <h2>2. Is it a cyclic quadrilateral?</h2>
-    <p class="hint">Type the four angles in order around the shape. Opposite pairs must add to 180.</p>
+    <h2>٢. هل الشكل رباعي دائري؟</h2>
+    <p class="hint">اكتب الزوايا الأربع بالترتيب حول الشكل. كل زاويتين متقابلتين يجب أن تجمعا <span class="ltr">180</span>.</p>
     <div class="row">
-      <label>Angle A<input id="qa1" type="number" value="70" step="any"></label>
-      <label>Angle B<input id="qb1" type="number" value="110" step="any"></label>
-      <label>Angle C<input id="qc1" type="number" value="110" step="any"></label>
-      <label>Angle D<input id="qd1" type="number" value="70" step="any"></label>
-      <button id="btnQuad">Check it</button>
+      <label>الزاوية A<input id="qa1" type="number" value="70" step="any"></label>
+      <label>الزاوية B<input id="qb1" type="number" value="110" step="any"></label>
+      <label>الزاوية C<input id="qc1" type="number" value="110" step="any"></label>
+      <label>الزاوية D<input id="qd1" type="number" value="70" step="any"></label>
+      <button id="btnQuad">تحقق</button>
     </div>
     <div class="out" id="outQuad"></div>
   </section>
   <section class="card">
-    <h2>3. Third angle of a triangle</h2>
-    <p class="hint">Useful when the diagram splits into triangles.</p>
+    <h2>٣. الزاوية الثالثة في مثلث</h2>
+    <p class="hint">يفيد عندما ينقسم الشكل إلى مثلثات.</p>
     <div class="row">
-      <label>First angle<input id="ta" type="number" value="50" step="any"></label>
-      <label>Second angle<input id="tb" type="number" value="60" step="any"></label>
-      <button id="btnTri">Work it out</button>
+      <label>الزاوية الأولى<input id="ta" type="number" value="50" step="any"></label>
+      <label>الزاوية الثانية<input id="tb" type="number" value="60" step="any"></label>
+      <button id="btnTri">احسب</button>
     </div>
     <div class="out" id="outTri"></div>
   </section>
 </main>
-<footer>Amer Karim · circle theorems · seven standard situations: angle at the centre, angle at the circumference, angle in a semicircle, cyclic quadrilateral, tangent and chord, same segment, tangent and radius.</footer>
+<footer>المهندس عامر كريم · Amer Karim · نظريات الدائرة · سبع حالات قياسية: الزاوية عند المركز، والزاوية عند المحيط، والزاوية في نصف الدائرة، والرباعي الدائري، والمماس والوتر، والزوايا في القطعة الواحدة، والمماس ونصف القطر.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -80,6 +82,8 @@ function fmt(v, dp){
   if (Object.is(r, -0)) r = 0;
   return String(r);
 }
+function ltr(v){ return '<span class="ltr">' + v + '</span>'; }
+function deg(v, dp){ return ltr(fmt(v, dp) + '°'); }
 function table(el, pairs){
   var h = '<table>';
   for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
@@ -93,6 +97,7 @@ $('thm').innerHTML = sel;
 function drawCircle(known, answer, id){
   var c = $('plot'); if (!c || !c.getContext) return;
   var g = c.getContext('2d'), W = 840, H = 380;
+  if ('direction' in g) g.direction = 'rtl';
   g.clearRect(0, 0, W, H);
   var cx = 420, cy = 190, R = 140;
   g.strokeStyle = '#4da3ff'; g.lineWidth = 2;
@@ -106,45 +111,49 @@ function drawCircle(known, answer, id){
   g.beginPath(); g.moveTo(cx, cy); g.lineTo(A.x, A.y); g.moveTo(cx, cy); g.lineTo(B.x, B.y); g.stroke();
   g.beginPath(); g.moveTo(C.x, C.y); g.lineTo(A.x, A.y); g.lineTo(B.x, B.y); g.stroke();
   g.fillStyle = '#4ade80'; g.font = 'bold 15px system-ui';
-  g.fillText(isFinite(known) ? 'known ' + fmt(known, 2) + '°' : 'angle at O', cx - 30, cy - 60);
+  g.fillText(isFinite(known) ? 'المعلومة ' + fmt(known, 2) + '°' : 'الزاوية عند O', cx - 30, cy - 60);
   g.fillStyle = '#fbbf24';
-  g.fillText('answer ' + fmt(answer, 2) + '°', C.x - 40, C.y + 26);
+  g.fillText('المطلوبة ' + fmt(answer, 2) + '°', C.x - 40, C.y + 26);
   g.fillStyle = '#9aa3b5'; g.font = '13px system-ui';
   g.fillText('A', A.x - 18, A.y); g.fillText('B', B.x + 8, B.y); g.fillText('C', C.x - 6, C.y - 8);
 }
 $('btnAngle').onclick = function(){
   var id = String($('thm').value);
-  var r = CircleLib.solveAngle(id, num('known'));
+  var known = num('known');
+  var r = CircleLib.solveAngle(id, known);
   if (!r.ok) { fail($('outAngle'), r.reason); return; }
+  var needsNumber = (id === 'centre' || id === 'inscribed' || id === 'cyclic');
   table($('outAngle'), [
-    ['Situation', r.rule],
-    ['Angle you know', isFinite(num('known')) && r.why.indexOf('always') === -1 && r.why.indexOf('equal, so') === -1 ? fmt(num('known'), 3) + '°' : 'not needed'],
-    ['Angle you want', '<b>' + fmt(r.answer, 3) + '°</b>'],
-    ['Working', r.why]
+    ['الحالة', r.rule],
+    ['الزاوية المعلومة', needsNumber ? deg(known, 3) : 'لا تحتاج رقمًا'],
+    ['الزاوية المطلوبة', '<b>' + deg(r.answer, 3) + '</b>'],
+    ['الخطوات', ltr(r.why)]
   ]);
-  drawCircle(num('known'), r.answer, id);
+  drawCircle(known, r.answer, id);
 };
 $('btnQuad').onclick = function(){
-  var r = CircleLib.checkCyclic(num('qa1'), num('qb1'), num('qc1'), num('qd1'));
+  var a = num('qa1'), b = num('qb1'), c = num('qc1'), d = num('qd1');
+  var r = CircleLib.checkCyclic(a, b, c, d);
   if (!r.ok) { fail($('outQuad'), r.reason); return; }
   var rows = [
-    ['Angles as typed', [num('qa1'), num('qb1'), num('qc1'), num('qd1')].join(', ') + ' degrees'],
-    ['They add up to', fmt(r.sum, 3) + '°' + (Math.abs(r.sum - 360) < 1e-9 ? ' (a full turn)' : ' (not 360, so check the numbers)')],
-    ['A + C', fmt(r.pairs[0].p, 3) + '°'],
-    ['B + D', fmt(r.pairs[1].p, 3) + '°'],
-    ['Is it cyclic?', r.cyclic ? '<span style="color:#4ade80">yes, both opposite pairs add to 180</span>' : '<span style="color:#ff8a8a">no, so these four points are not on one circle</span>'],
-    ['If A is right, C must be', fmt(r.missingC, 3) + '°'],
-    ['If B is right, D must be', fmt(r.missingD, 3) + '°']
+    ['الزوايا كما كتبتها', ltr([a, b, c, d].join(', ') + '°')],
+    ['مجموعها', deg(r.sum, 3) + (Math.abs(r.sum - 360) < 1e-9 ? ' (دورة كاملة)' : ' (ليست 360، فراجع الأرقام)')],
+    [ltr('A + C'), deg(r.pairs[0].p, 3)],
+    [ltr('B + D'), deg(r.pairs[1].p, 3)],
+    ['هل هو دائري؟', r.cyclic ? '<span style="color:#4ade80">نعم، كل زاويتين متقابلتين تجمعان 180</span>' : '<span style="color:#ff8a8a">لا، فهذه النقاط الأربع ليست على دائرة واحدة</span>'],
+    ['إذا كانت ' + ltr('A') + ' قائمة فـ ' + ltr('C') + ' تساوي', deg(r.missingC, 3)],
+    ['إذا كانت ' + ltr('B') + ' قائمة فـ ' + ltr('D') + ' تساوي', deg(r.missingD, 3)]
   ];
   table($('outQuad'), rows);
 };
 $('btnTri').onclick = function(){
-  var r = CircleLib.triangleAngle(num('ta'), num('tb'));
+  var a = num('ta'), b = num('tb');
+  var r = CircleLib.triangleAngle(a, b);
   if (!r.ok) { fail($('outTri'), r.reason); return; }
   table($('outTri'), [
-    ['Two angles of the triangle', fmt(num('ta'), 3) + '° and ' + fmt(num('tb'), 3) + '°'],
-    ['Third angle', '<b>' + fmt(r.answer, 3) + '°</b>'],
-    ['Why', 'the three angles of a triangle add to 180']
+    ['زاويتا المثلث المعلومتان', deg(a, 3) + ' و ' + deg(b, 3)],
+    ['الزاوية الثالثة', '<b>' + deg(r.answer, 3) + '</b>'],
+    ['السبب', 'زوايا المثلث الثلاث تجمع 180']
   ]);
 };
 $('btnAngle').onclick(); $('btnQuad').onclick(); $('btnTri').onclick();

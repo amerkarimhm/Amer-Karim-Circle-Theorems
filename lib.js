@@ -7,13 +7,13 @@
   function okAngle(a) { return fin(a) && a > 0 && a < 180; }
 
   var THEOREMS = [
-    { id: 'centre', name: 'Angle at the centre is twice the angle at the circumference', known: 'the angle at the circumference', unknown: 'the angle at the centre', factor: 2 },
-    { id: 'inscribed', name: 'Angle at the circumference is half the angle at the centre', known: 'the angle at the centre', unknown: 'the angle at the circumference', factor: 0.5 },
-    { id: 'semicircle', name: 'The angle in a semicircle is a right angle', known: 'nothing, it is always the same', unknown: 'the angle in the semicircle', factor: 0 },
-    { id: 'cyclic', name: 'Opposite angles of a cyclic quadrilateral add to 180', known: 'the opposite angle', unknown: 'the angle you want', factor: -1 },
-    { id: 'tangentChord', name: 'Tangent and chord: the alternate segment angle is equal', known: 'the angle between the tangent and the chord', unknown: 'the angle in the alternate segment', factor: 1 },
-    { id: 'sameSegment', name: 'Angles in the same segment are equal', known: 'the angle in that segment', unknown: 'the other angle in the same segment', factor: 1 },
-    { id: 'tangentRadius', name: 'A tangent is perpendicular to the radius at the point of contact', known: 'nothing, it is always the same', unknown: 'the angle between the tangent and the radius', factor: 0 }
+    { id: 'centre', name: 'الزاوية عند المركز ضعف الزاوية عند المحيط', known: 'الزاوية عند المحيط', unknown: 'الزاوية عند المركز', factor: 2 },
+    { id: 'inscribed', name: 'الزاوية عند المحيط نصف الزاوية عند المركز', known: 'الزاوية عند المركز', unknown: 'الزاوية عند المحيط', factor: 0.5 },
+    { id: 'semicircle', name: 'الزاوية في نصف الدائرة زاوية قائمة', known: 'لا شيء، فهي ثابتة دائمًا', unknown: 'الزاوية في نصف الدائرة', factor: 0 },
+    { id: 'cyclic', name: 'كل زاويتين متقابلتين في الرباعي الدائري تجمعان 180', known: 'الزاوية المقابلة', unknown: 'الزاوية المطلوبة', factor: -1 },
+    { id: 'tangentChord', name: 'المماس والوتر: الزاوية في القطعة المتبادلة تساويها', known: 'الزاوية بين المماس والوتر', unknown: 'الزاوية في القطعة المتبادلة', factor: 1 },
+    { id: 'sameSegment', name: 'الزوايا في القطعة الواحدة متساوية', known: 'الزاوية في تلك القطعة', unknown: 'الزاوية الأخرى في القطعة نفسها', factor: 1 },
+    { id: 'tangentRadius', name: 'المماس عمودي على نصف القطر عند نقطة التماس', known: 'لا شيء، فهي ثابتة دائمًا', unknown: 'الزاوية بين المماس ونصف القطر', factor: 0 }
   ];
 
   function theoremById(id) {
@@ -23,12 +23,12 @@
 
   function solveAngle(id, known) {
     var t = theoremById(id);
-    if (!t) return { ok: false, reason: 'Pick one of the listed situations.' };
+    if (!t) return { ok: false, reason: 'اختر إحدى الحالات المدرجة.' };
     if (t.factor === 0) {
       var fixed = id === 'tangentRadius' ? 90 : 90;
-      return { ok: true, answer: fixed, rule: t.name, why: id === 'semicircle' ? 'the angle in a semicircle is always 90 degrees' : 'the tangent meets the radius at 90 degrees' };
+      return { ok: true, answer: fixed, rule: t.name, why: id === 'semicircle' ? 'الزاوية في نصف الدائرة دائمًا قائمة' : 'المماس يلتقي بنصف القطر عموديًا' };
     }
-    if (!okAngle(known)) return { ok: false, reason: 'The angle must be between 0 and 180 degrees.' };
+    if (!okAngle(known)) return { ok: false, reason: 'الزاوية يجب أن تكون بين 0 و 180 درجة.' };
     if (id === 'cyclic') {
       return { ok: true, answer: 180 - known, rule: t.name, why: '180 − ' + known + ' = ' + (180 - known) };
     }
@@ -36,16 +36,16 @@
       // The theorem as taught gives the non-reflex angle at the centre. An inscribed angle of 90 or
       // more would need a reflex angle at the centre (240 for 120), which this tool used to print as
       // if it were an ordinary angle. Refuse it and say why instead.
-      if (2 * known >= 180) return { ok: false, reason: 'An angle at the centre of 180 degrees or more is a reflex angle; the angle at the circumference must be below 90 degrees for this theorem. Use the reflex case: 360 − 2 × ' + known + '.' };
+      if (2 * known >= 180) return { ok: false, reason: 'زاوية عند المركز مقدارها 180 درجة أو أكثر تكون زاوية انعكاسية، وزاوية المحيط لهذه النظرية يجب أن تقل عن 90 درجة. استخدم حالة الانعكاس بطرحها من 360.' };
       return { ok: true, answer: 2 * known, rule: t.name, why: '2 × ' + known + ' = ' + (2 * known) };
     }
     if (id === 'inscribed') return { ok: true, answer: known / 2, rule: t.name, why: known + ' ÷ 2 = ' + (known / 2) };
-    return { ok: true, answer: known, rule: t.name, why: 'the two angles are equal, so it is also ' + known };
+    return { ok: true, answer: known, rule: t.name, why: 'الزاويتان متساويتان، فالمطلوبة تساوي المعلومة' };
   }
 
   function checkCyclic(a, b, c, d) {
     var vals = [a, b, c, d], i;
-    for (i = 0; i < 4; i++) if (!fin(vals[i]) || vals[i] <= 0 || vals[i] >= 180) return { ok: false, reason: 'Every angle must be between 0 and 180 degrees.' };
+    for (i = 0; i < 4; i++) if (!fin(vals[i]) || vals[i] <= 0 || vals[i] >= 180) return { ok: false, reason: 'كل زاوية يجب أن تكون بين 0 و 180 درجة.' };
     var sum = a + b + c + d;
     var pairs = [{ p: a + c, label: 'A + C' }, { p: b + d, label: 'B + D' }];
     return {
@@ -57,8 +57,8 @@
 
   // Angles of a triangle from two of them, useful when a diagram is split into triangles.
   function triangleAngle(a, b) {
-    if (!okAngle(a) || !okAngle(b)) return { ok: false, reason: 'Both angles must be between 0 and 180 degrees.' };
-    if (a + b >= 180) return { ok: false, reason: 'Those two angles already add to 180 or more, so no triangle is left.' };
+    if (!okAngle(a) || !okAngle(b)) return { ok: false, reason: 'كلتا الزاويتين يجب أن تكون بين 0 و 180 درجة.' };
+    if (a + b >= 180) return { ok: false, reason: 'هاتان الزاويتان تجمعان 180 أو أكثر، فلا يبقى مثلث.' };
     return { ok: true, answer: 180 - a - b };
   }
 
