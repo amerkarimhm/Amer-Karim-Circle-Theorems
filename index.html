@@ -97,7 +97,6 @@ $('thm').innerHTML = sel;
 function drawCircle(known, answer, id){
   var c = $('plot'); if (!c || !c.getContext) return;
   var g = c.getContext('2d'), W = 840, H = 380;
-  if ('direction' in g) g.direction = 'rtl';
   g.clearRect(0, 0, W, H);
   var cx = 420, cy = 190, R = 140;
   g.strokeStyle = '#4da3ff'; g.lineWidth = 2;
@@ -111,9 +110,9 @@ function drawCircle(known, answer, id){
   g.beginPath(); g.moveTo(cx, cy); g.lineTo(A.x, A.y); g.moveTo(cx, cy); g.lineTo(B.x, B.y); g.stroke();
   g.beginPath(); g.moveTo(C.x, C.y); g.lineTo(A.x, A.y); g.lineTo(B.x, B.y); g.stroke();
   g.fillStyle = '#4ade80'; g.font = 'bold 15px system-ui';
-  g.fillText(isFinite(known) ? 'المعلومة ' + fmt(known, 2) + '°' : 'الزاوية عند O', cx - 30, cy - 60);
+  g.fillText(isFinite(known) ? fmt(known, 2) + '°' : 'O', cx - 30, cy - 60);
   g.fillStyle = '#fbbf24';
-  g.fillText('المطلوبة ' + fmt(answer, 2) + '°', C.x - 40, C.y + 26);
+  g.fillText('x = ' + fmt(answer, 2) + '°', C.x - 40, C.y + 26);
   g.fillStyle = '#9aa3b5'; g.font = '13px system-ui';
   g.fillText('A', A.x - 18, A.y); g.fillText('B', B.x + 8, B.y); g.fillText('C', C.x - 6, C.y - 8);
 }
